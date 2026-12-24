@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10163b">
   <title>Wonder | Choose a world</title>
-  <link rel="stylesheet" href="game-2YMOHDBT.css">
-  <script type="module" src="game-KJWH3TIF.js"></script>
+  <link rel="stylesheet" href="game-PJK5ZGLI.css">
+  <script type="module" src="game-J2RMCDLR.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -18,12 +18,25 @@
     <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
     <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
     <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="notesIcon" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
     <symbol id="speak" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H10l-6 4v-4q-2 0-2-2V5q0-2 2-2zM10 7l5 3.5-5 3.5z"/></symbol>
     <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4M5.2 5.2l2.4 2.4M16.4 16.4l2.4 2.4M5.2 18.8l2.4-2.4M16.4 7.6l2.4-2.4"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
     <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.7v.6M12 17.2v.1"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
     <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21M7 11h10M4 15q1 6 8 6t8-6M4 15l-1.6 2M20 15l1.6 2"/></symbol>
+    <symbol id="fishIcon" viewBox="0 0 24 24"><path d="M2 12q8-11 16 0-8 11-16 0zM18 12l4-5v10zM7 11h.1"/></symbol>
+    <symbol id="shoalFish" viewBox="0 0 64 34">
+      <g stroke="#102c50" stroke-width="1.8" fill="#ffc265">
+        <path d="M19 10Q26 1 39 2l-2 8M26 26l11 6-1-8M46 17Q54 8 62 7l-4 11 4 10q-9-2-16-11Z"/>
+        <path fill="currentColor" d="M2 18Q14-4 42 11l9 6-8 6Q14 37 2 18Z"/>
+        <path fill="#fffcdf" stroke="none" d="M5 20q15 5 38 1Q18 34 5 20Z"/>
+        <path d="M20 17q2 6-2 8m6-7 10-2-4 6-6-4Z" stroke-width="1.3"/>
+        <circle cx="12" cy="15" r="3.4" fill="#fff"/>
+        <circle cx="11.5" cy="15" r="1.8" fill="#102c50" stroke="none"/>
+        <path d="M21 11q6-2 12 0" stroke="#fff" stroke-width="2.6"/>
+      </g>
+    </symbol>
     <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18"/></symbol>
     <symbol id="skull" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.1M15 12h.1M10 17v3M14 17v3"/></symbol>
   </svg>
@@ -122,7 +135,8 @@
       <h2 id="settingsTitle">Settings</h2>
       <p id="settingsWorld"></p>
       <div class="settingsList">
-        <button id="audio" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg><span>Sound</span><b class="toggleState" aria-hidden="true"></b></button>
+        <button id="audio" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg><span>Sound effects</span><b class="toggleState" aria-hidden="true"></b></button>
+        <button id="music" aria-pressed="true"><svg aria-hidden="true"><use href="#notesIcon"/></svg><span>Music</span><b class="toggleState" aria-hidden="true"></b></button>
         <button id="fullscreen" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#expand"/></svg><span>Full screen</span><b class="toggleState" aria-hidden="true"></b></button>
         <button id="howToPlay" hidden><svg aria-hidden="true"><use href="#help"/></svg><span>How to play</span></button>
         <button id="notebook" hidden><svg aria-hidden="true"><use href="#book"/></svg><span>Notebook</span></button>
@@ -178,7 +192,7 @@
             <div id="stepStars" class="stepStars" aria-hidden="true"></div>
             <span id="stepProgress"></span>
           </div>
-          <button id="puzzleAudio" class="quiet" aria-label="Game sounds" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+          <button id="puzzleAudio" class="quiet" aria-label="Sound effects" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg></button>
         </header>
         <div id="puzzle">
           <div class="problem">
@@ -289,7 +303,7 @@
         </div>
         <div id="guides" aria-hidden="true"></div>
       </div>
-      <div id="seaStats" role="status"><strong id="lensCount"></strong><span id="islandCoins"></span></div>
+      <div id="seaStats" role="status"><strong id="lensCount"></strong><span id="fishCount" hidden></span><span id="islandCoins"></span></div>
       <p id="seaTip" role="status" hidden></p>
       <div id="seaBar">
         <button class="quiet" id="logbook"><svg aria-hidden="true"><use href="#book"/></svg>Clues</button>
@@ -302,6 +316,7 @@
       </div>
       <dialog id="case" aria-labelledby="place">
         <img id="caseArt" width="480" height="300" alt="" hidden>
+        <div class="fishingWater" aria-hidden="true"><i class="float"></i><svg class="catch"><use href="#shoalFish"/></svg></div>
         <button id="caseClose" class="quiet" aria-label="Back to sea">✕</button>
         <div class="caseText">
           <span id="caseStep" class="eyebrow"></span>

@@ -2,15 +2,17 @@
 
 **▶ Play now: https://charleschehan.github.io/Wonder/**
 
-Educational maths games for Aussie kids aged 5–16. Version 28.0.2. It runs in your web browser: no download, account or payment is needed.
+Educational maths games for Aussie kids aged 5–16. Version 28.1.0. It runs in your web browser: no download, account or payment is needed.
 
 An adult chooses one age group and acknowledges the supervision notice before play.
 
 **For parents:** read the [FAQ and full disclaimer](https://charleschehan.github.io/Wonder/faq.html).
 
 - **Ages 5–8 · Star Valley** — Find the paw sign, free Tiko and help 17 more friends across nine illustrated districts.
-- **Ages 9–12 · The Shifting Isles** — Sail between islands, fend off pirates, recover the lighthouse lenses and upgrade your ship.
+- **Ages 9–12 · The Shifting Isles** — Sail between islands, catch fish with maths, trade your catch, fend off pirates and recover the lighthouse lenses.
 - **Ages 13–16 · The Echo Vault** — A meteor has flattened the town of Duskfall. Climb the daily Tower and descend 25 depths of the Echo Vault, solving maths to win card battles.
+
+Each world has its own original music. Use the gear to switch music and sound effects on or off separately.
 
 ## Saving your progress
 
