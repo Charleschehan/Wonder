@@ -2,7 +2,7 @@
 
 **▶ Play now: https://charleschehan.github.io/Wonder/**
 
-Educational maths games for Aussie kids aged 5–16. Version 28.0.1. It runs in your web browser: no download, account or payment is needed.
+Educational maths games for Aussie kids aged 5–16. Version 28.0.2. It runs in your web browser: no download, account or payment is needed.
 
 An adult chooses one age group and acknowledges the supervision notice before play.
 
