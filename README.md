@@ -1,4 +1,4 @@
-# Wonderlings · Three maths adventures
+# Wonder · Three maths adventures
 
 **▶ Play now: https://charleschehan.github.io/Wonder/**
 
@@ -18,7 +18,7 @@ Progress is saved in your browser on this device. Return in the **same browser**
 
 The game runs entirely in the browser. It does not create accounts, collect dates of birth, send answers to an AI service or require paid purchases.
 
-Question concepts are original; released NAPLAN numeracy papers informed topic selection, not copied wording or artwork. Wonderlings is not affiliated with or endorsed by NAPLAN or ACARA.
+Question concepts are original; released NAPLAN numeracy papers informed topic selection, not copied wording or artwork. Wonder is not affiliated with or endorsed by NAPLAN or ACARA.
 
 ---
 
