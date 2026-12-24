@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10163b">
+  <title>Wonderlings | Choose a world</title>
+  <link rel="stylesheet" href="game-OUUJ2SKV.css">
+  <script type="module" src="game-TUUT67EM.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="sword" viewBox="0 0 24 24"><path d="m3 21 6-6m-4-4 8 8m-6-6L17 3l5-1-1 5-10 10z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="speak" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H10l-6 4v-4q-2 0-2-2V5q0-2 2-2zM10 7l5 3.5-5 3.5z"/></symbol>
+  </svg>
+
+  <main id="parent">
+    <form id="launch">
+      <button id="backToGame" type="button" class="quiet" hidden>← Back to game</button>
+      <fieldset class="worlds" aria-label="World and age group">
+        <label class="worldTile meadow">
+          <input type="radio" name="world" value="explore" required>
+          <img src="assets/star-valley.png" alt="">
+          <span class="worldCopy">
+            <span class="ages">Ages 5–8</span>
+            <strong>Star Valley</strong>
+            <span>Rescue Tiko, count treasures and help your forest friends.</span>
+          </span>
+          <span class="mark"><svg aria-hidden="true"><use href="#tick"/></svg></span>
+        </label>
+        <label class="worldTile ocean">
+          <input type="radio" name="world" value="mystery" required>
+          <img src="assets/beacon.png" alt="">
+          <span class="worldCopy">
+            <span class="ages">Ages 9–12</span>
+            <strong>The Shifting Isles</strong>
+            <span>Sail for clues and use maths to relight the lighthouse.</span>
+          </span>
+          <span class="mark"><svg aria-hidden="true"><use href="#tick"/></svg></span>
+        </label>
+        <label class="worldTile cavern">
+          <input type="radio" name="world" value="dungeon" required>
+          <img src="assets/guardian.png" alt="">
+          <span class="worldCopy">
+            <span class="ages">Ages 13–16</span>
+            <strong>The Echo Vault</strong>
+            <span>Climb the tower or explore the vault. Solve maths to power your cards.</span>
+          </span>
+          <span class="mark"><svg aria-hidden="true"><use href="#tick"/></svg></span>
+        </label>
+      </fieldset>
+      <section class="notice" aria-labelledby="parentTitle">
+        <div class="noticeHeading">
+          <h2 id="parentTitle"><svg aria-hidden="true"><use href="#shield"/></svg>For parents and guardians</h2>
+          <div class="actions">
+            <button id="progressBtn" class="quiet" type="button">Maths progress</button>
+            <button id="resetBtn" class="quiet" type="button" aria-haspopup="dialog">Reset worlds</button>
+          </div>
+        </div>
+        <p id="terms">Adult supervision and reading help as needed. Content may contain errors.</p>
+        <p id="resetNotice" role="status"></p>
+        <label class="acknowledge">
+          <input type="checkbox" id="ack" required aria-describedby="terms">
+          <span>I'm the supervising adult.</span>
+        </label>
+        <button class="gold" id="start" disabled>Start adventure <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+      <noscript>Enable JavaScript to play Wonderlings.</noscript>
+    </form>
+  </main>
+
+  <dialog id="progress" aria-labelledby="progressTitle">
+    <h2 id="progressTitle">Maths progress</h2>
+    <div id="progressBody"></div>
+    <button id="progressClose" class="gold" autofocus>Close</button>
+  </dialog>
+
+  <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetWarning">
+    <h2 id="resetTitle">Start again?</h2>
+    <select id="resetWorld" aria-label="World to reset">
+      <option value="">Choose a world</option>
+      <option value="explore">Star Valley</option>
+      <option value="mystery">The Shifting Isles</option>
+      <option value="dungeon">The Echo Vault</option>
+      <option value="all">All worlds and maths progress</option>
+    </select>
+    <p id="resetWarning" aria-live="polite"></p>
+    <label class="acknowledge">
+      <input type="checkbox" id="resetAck" required>
+      I understand this cannot be undone.
+    </label>
+    <div class="actions">
+      <button id="resetCancel" autofocus>Cancel</button>
+      <button id="resetConfirm" disabled>Confirm reset</button>
+    </div>
+  </dialog>
+
+  <main id="game" hidden>
+    <header id="hud">
+      <button id="w25Open" class="quiet"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg>Worlds</button>
+      <h1 id="worldName" tabindex="-1"></h1>
+      <div class="valleyStatus">
+        <b id="status"></b>
+        <button id="journalBtn" class="quiet" aria-label="Journal"><svg aria-hidden="true"><use href="#book"/></svg><span>Journal</span></button>
+      </div>
+      <div class="tools">
+        <button id="audio" class="quiet" aria-label="Game sounds" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+      </div>
+    </header>
+    <section id="valley" hidden aria-label="Star Valley">
+      <div class="mapFrame">
+        <div id="world">
+          <div id="scene"></div>
+          <svg id="guide" viewBox="0 0 150 100" aria-hidden="true">
+            <defs>
+              <marker id="trailHead" orient="auto" refX="3" refY="3" markerWidth="6" markerHeight="6">
+                <path d="M1 1L4 3L1 5" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <polyline id="trailDots" marker-end="url(#trailHead)"></polyline>
+          </svg>
+          <span id="walkSpot" hidden></span>
+          <div id="npcLayer"></div>
+          <div id="player" class="actor explorer" role="img" aria-label="You"></div>
+          <div id="pet" class="actor" role="img" aria-label="Tiko, your pet" hidden></div>
+        </div>
+        <div id="portalLayer"></div>
+        <div class="miniMap" id="valleyMap" role="img"><span class="mapDot"></span></div>
+        <div id="notice" role="status"></div>
+      </div>
+      <div id="controls">
+        <div class="pad">
+          <button data-move="left" aria-label="Move left">◀</button>
+          <button data-move="up" aria-label="Move up">▲</button>
+          <button data-move="down" aria-label="Move down">▼</button>
+          <button data-move="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="objective"><span id="goalSprite" class="emblem" aria-hidden="true"></span><b id="goal"></b><span id="goalDetail"></span></div>
+        <button id="action" class="gold">Talk / Help</button>
+      </div>
+      <dialog id="tikoStory" aria-labelledby="tikoStoryTitle">
+        <div class="tikoArt" aria-hidden="true"><span class="explorer"></span><span class="tikoPortrait"></span><span class="emblem"></span></div>
+        <div aria-live="polite">
+          <h2 id="tikoStoryTitle"></h2>
+          <p id="tikoStoryText"></p>
+          <p id="tikoStoryProgress"></p>
+        </div>
+        <button id="tikoStoryNext" class="gold" autofocus></button>
+      </dialog>
+      <dialog id="modal" aria-labelledby="title" aria-describedby="puzzlePrompt puzzleCue">
+        <header class="questHeader">
+          <span id="questionFriend" class="emblem" aria-hidden="true"></span>
+          <h2 id="title"></h2>
+          <div class="stepTrack">
+            <div id="stepStars" class="stepStars" aria-hidden="true"></div>
+            <span id="stepProgress"></span>
+          </div>
+          <button id="puzzleAudio" class="quiet" aria-label="Game sounds" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+        </header>
+        <div id="puzzle">
+          <div class="problem">
+            <h3 class="puzzlePrompt" id="puzzlePrompt" aria-live="polite"></h3>
+            <div id="picture"></div>
+            <div id="prize" role="status"></div>
+          </div>
+          <div class="interaction">
+            <div class="actionCue" id="puzzleCue"></div>
+            <div id="board" class="board" role="group" aria-labelledby="puzzlePrompt puzzleCue"></div>
+            <div id="tray" class="drop" hidden></div>
+          </div>
+        </div>
+        <p id="feedback" role="status"></p>
+        <div class="puzzleTools">
+          <button id="close" aria-label="Back to world"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg>Back</button>
+          <button id="listen" hidden><svg aria-hidden="true"><use href="#speak"/></svg><span>Listen</span></button>
+          <button id="hint"><span aria-hidden="true">💡</span>Hint</button>
+        </div>
+      </dialog>
+      <dialog id="journal" aria-labelledby="journalTitle">
+        <h2 id="journalTitle">Adventure Journal</h2>
+        <nav class="actions" aria-label="Journal pages">
+          <button id="wlStory">Story</button><button id="wlCharacter">Character</button><button id="wlReplay" hidden>Replay</button>
+        </nav>
+        <div id="journalBody"></div>
+        <div class="actions"><button id="exportProgress" aria-label="Export progress">Export <span>progress</span></button><button id="restart">Restart</button><button id="journalClose" class="gold">Close</button></div>
+      </dialog>
+      <dialog id="replayPrompt" aria-labelledby="replayTitle" aria-describedby="replayQuestion replayReward">
+        <h2><span class="emblem" id="replayFriend" aria-hidden="true"></span><span id="replayTitle"></span></h2>
+        <p id="replayQuestion"></p>
+        <p id="replayReward"></p>
+        <div class="actions">
+          <button id="replayCancel" autofocus>Cancel</button>
+          <button id="replayConfirm" class="gold"></button>
+        </div>
+      </dialog>
+      <dialog id="character" aria-labelledby="characterTitle">
+        <header class="characterHead">
+          <h2 id="characterTitle">My explorer</h2>
+          <b id="characterSparks"></b>
+        </header>
+        <div class="characterStage">
+          <button id="turnLeft" class="quiet turn" aria-label="Turn left">↶</button>
+          <div class="fittingRoom" id="characterRoom">
+            <span id="characterPreview" class="explorer" role="img" aria-label="Your explorer"></span>
+            <span id="characterPet" class="sprite" role="img" aria-label="Tiko" hidden></span>
+          </div>
+          <button id="turnRight" class="quiet turn" aria-label="Turn right">↷</button>
+        </div>
+        <nav class="characterTabs" aria-label="Customise">
+          <button id="lookTab" aria-pressed="true"><span aria-hidden="true">🎨</span>Look</button><button id="gearTab" aria-pressed="false"><span aria-hidden="true">🎒</span>Gear</button>
+        </nav>
+        <div id="characterOptions"></div>
+        <div class="characterActions">
+          <span id="gearTip" role="status" hidden></span>
+          <button id="gearBuy" hidden></button>
+          <button id="characterUndo" disabled><span aria-hidden="true">↩</span>Undo</button>
+          <button id="characterRandom" class="quiet"><span aria-hidden="true">🎲</span>Surprise me</button>
+          <button id="characterDone" class="gold">Done ✓</button>
+        </div>
+      </dialog>
+      <dialog id="chapterReward" aria-labelledby="chapterHeading">
+        <div class="chapterIcon" aria-hidden="true">🏆</div>
+        <h2 id="chapterHeading"></h2><p id="chapterDescription"></p>
+        <button id="chapterClose" class="gold">Continue ▶</button>
+      </dialog>
+      <dialog id="w26Panel" class="outfitter" aria-labelledby="w26Title">
+        <h2 id="w26Title">Trail Shop</h2><div id="w26Wallet"></div>
+        <div id="outfit">
+          <div class="fittingRoom" aria-hidden="true"><span id="tryOn" class="explorer"></span></div>
+          <strong id="itemName" aria-live="polite"></strong>
+          <button id="useItem" class="gold" hidden></button>
+        </div>
+        <div id="w26Stock"></div>
+        <p id="w26Message" role="status"></p>
+        <div class="actions"><small>Game currency only. No real-money purchases.</small><button class="gold" id="w26Close">Close</button></div>
+      </dialog>
+    </section>
+
+    <section id="isles" hidden aria-label="The Shifting Isles">
+      <div class="chart">
+        <div id="sea">
+          <img class="islandMap" id="coast" src="assets/shifting-isles.png" width="480" height="300" alt="Six islands around the lighthouse">
+          <div id="beams" aria-hidden="true"></div>
+          <div id="islandLights" aria-hidden="true"></div>
+          <div id="ship" role="img"></div>
+          <div id="shore" hidden>
+            <button id="islandDock"><span></span></button>
+            <div id="horizon"></div>
+            <div id="harbour">
+              <button id="traderDock" class="pier" aria-haspopup="dialog" aria-label="Sail to the Pirate Trader"><span>Pirate Trader</span></button>
+              <button id="shipyardDock" class="pier" aria-haspopup="dialog" aria-label="Sail to the Shipyard"><span>Shipyard</span></button>
+            </div>
+            <button id="seaMap" class="miniMap" aria-haspopup="dialog" title="Open sailing map"></button>
+          </div>
+        </div>
+        <div class="chartFoot">
+          <strong id="lensCount"></strong>
+          <span id="islandCoins"></span>
+          <button class="quiet" id="logbook"><svg aria-hidden="true"><use href="#book"/></svg>Clues</button>
+        </div>
+      </div>
+      <div class="paper" id="case">
+        <div class="islandTask">
+          <span id="caseStep" class="eyebrow"></span>
+          <h2 id="place" tabindex="-1"></h2>
+          <p id="clue"></p>
+          <div id="evidence" aria-live="polite"></div>
+        </div>
+        <div class="actionCue" id="islandCue"></div>
+        <div id="answers" role="group" aria-labelledby="clue islandCue"></div>
+        <p role="status" id="caseFeedback"></p>
+        <div id="caseActions" class="actions"></div>
+      </div>
+      <dialog id="atlas" aria-labelledby="atlasTitle">
+        <header><h2 id="atlasTitle">Sailing map</h2><button id="atlasClose">Close</button></header>
+        <div id="ports"></div>
+        <p id="chartTip"></p>
+      </dialog>
+      <dialog id="trader" aria-labelledby="traderTitle">
+        <header><h2 id="traderTitle">Pirate Trader</h2><b id="tradeCoins"></b></header>
+        <p id="tradeStory"></p>
+        <div id="tradeStock"></div>
+        <p id="tradeMessage" role="status"></p>
+        <div class="actions"><small>Game currency only.</small><button class="gold" id="tradeClose">Back to sea</button></div>
+      </dialog>
+      <dialog id="shipyard" aria-labelledby="shipTitle">
+        <header><h2 id="shipTitle">Shipyard</h2><b id="shipCoins"></b></header>
+        <div class="shipDisplay">
+          <div id="shipPreview" role="img"></div>
+          <strong id="shipName"></strong>
+        </div>
+        <div id="shipChoices"></div>
+        <div id="shipColours"></div>
+        <p id="shipInfo" role="status"></p>
+        <div class="actions"><button id="shipCancel">Cancel</button><button class="gold" id="shipSave"></button></div>
+      </dialog>
+      <dialog id="notes" aria-labelledby="notesTitle">
+        <h2 id="notesTitle">My clues</h2><ol id="findings"></ol>
+        <label class="mapPreference"><input id="mapHints" type="checkbox" hidden>Show map hints on new puzzles</label>
+        <button id="notesClose" class="gold" autofocus>Back to sea</button>
+      </dialog>
+    </section>
+
+    <section id="vault" hidden aria-label="The Echo Vault">
+      <div id="haven" hidden>
+        <div id="crossroads">
+          <img id="districtArt" src="assets/duskfall/market.png" width="640" height="400" alt="">
+          <button id="tower" class="havenStop"><span>↑ Tower</span></button>
+          <button id="enter" class="havenStop"><span>↓ Vault</span></button>
+          <button id="shop" class="havenStop" aria-haspopup="dialog"><span>Relic shop</span></button>
+          <button id="mix" class="havenStop" aria-haspopup="dialog"><span>Alchemist</span></button>
+          <button id="districtPath" class="havenStop"><span></span></button>
+          <div id="duskMap" class="miniMap" role="img"><span class="mapDot"></span></div>
+          <div id="wanderer" class="runeKeeper" role="img" aria-label="You, the Rune Keeper"></div>
+        </div>
+        <div class="havenFoot"><strong id="districtName"></strong><span id="travelCue" role="status"></span>
+          <button id="returnStart" class="quiet" hidden>Return to starting area</button>
+        </div>
+      </div>
+      <ol id="descent" aria-label="Vault route">
+        <li>Glass Gate</li><li>Prism Hall</li><li>Echo Core</li>
+      </ol>
+      <div class="chamber" id="chamber">
+        <div id="arena" hidden>
+          <div class="fighter">
+            <div id="buffs"></div>
+            <div id="duelist" class="runeKeeper" aria-hidden="true"></div>
+            <div class="vitals" id="hero">
+              <strong>You</strong>
+              <div class="health" role="meter" aria-label="Your light" aria-valuemin="0"></div>
+            </div>
+          </div>
+          <div class="fighter">
+            <div id="intent" role="img"><svg aria-hidden="true"><use href="#sword"/></svg><b id="incoming"></b><span id="forecast"></span></div>
+            <div id="guardian" aria-hidden="true"></div>
+            <div class="vitals" id="enemy">
+              <strong></strong>
+              <div class="health" role="meter" aria-label="Enemy seal" aria-valuemin="0"></div>
+            </div>
+          </div>
+          <span id="bolt" aria-hidden="true"></span>
+          <b id="impact" aria-hidden="true"></b>
+        </div>
+        <div id="campIntro">
+          <span class="eyebrow" id="floor"></span>
+          <h2 id="vaultTitle"></h2><p id="message"></p>
+          <div id="routes" class="actions"></div>
+        </div>
+      </div>
+      <div id="encounter" hidden>
+        <div class="turnBar"><b id="turn"></b><strong id="energy"></strong><button id="end" class="quiet">End turn</button></div>
+        <div class="chordBar">
+          <div id="chordSlots" aria-label="Cards played this turn"></div>
+          <span id="chordCue" role="status"></span>
+        </div>
+        <div id="hand"></div>
+        <div id="potions" class="actions"></div>
+      </div>
+      <p id="vaultFeedback" role="status"></p>
+      <div class="vaultBar">
+        <strong id="wallet"></strong>
+        <div class="actions">
+          <button id="rules" class="quiet">How to play</button>
+          <button id="camp" class="quiet" hidden>Return to Duskfall</button>
+        </div>
+      </div>
+      <dialog id="overlay" aria-labelledby="vaultDialogTitle" aria-describedby="question">
+        <h2 id="vaultDialogTitle"></h2><p id="question"></p>
+        <div class="actionCue" id="vaultCue"></div>
+        <div id="choices" class="actions"></div>
+        <p id="vaultHint" role="status"></p>
+        <div class="actions"><button id="solveHint">Hint</button><button id="vaultClose">Close</button></div>
+      </dialog>
+    </section>
+  </main>
+  <p id="saveWarning" role="alert" hidden></p>
+</body>
+</html>
