@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10163b">
-  <title>Wonderlings | Choose a world</title>
-  <link rel="stylesheet" href="game-UDYNMZ43.css">
-  <script type="module" src="game-7SLLKLDB.js"></script>
+  <title>Wonder | Choose a world</title>
+  <link rel="stylesheet" href="game-344FBZRL.css">
+  <script type="module" src="game-C2FTP5UA.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -22,6 +22,10 @@
     <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4M5.2 5.2l2.4 2.4M16.4 16.4l2.4 2.4M5.2 18.8l2.4-2.4M16.4 7.6l2.4-2.4"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
     <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.7v.6M12 17.2v.1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+    <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21M7 11h10M4 15q1 6 8 6t8-6M4 15l-1.6 2M20 15l1.6 2"/></symbol>
+    <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18"/></symbol>
+    <symbol id="skull" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.1M15 12h.1M10 17v3M14 17v3"/></symbol>
   </svg>
 
   <main id="parent">
@@ -67,7 +71,7 @@
             <button id="resetBtn" class="quiet" type="button" aria-haspopup="dialog">Reset worlds</button>
           </div>
         </div>
-        <p id="terms">Adult supervision and reading help as needed. Content may contain errors.</p>
+        <p id="terms">Adult supervision and reading help as needed. Content may contain errors. <a class="faqLink" href="faq.html" target="_blank" rel="noopener">FAQ and full disclaimer<span class="srOnly"> (opens in a new tab)</span></a></p>
         <p id="resetNotice" role="status"></p>
         <label class="acknowledge">
           <input type="checkbox" id="ack" required aria-describedby="terms">
@@ -75,7 +79,7 @@
         </label>
         <button class="gold" id="start" disabled>Start adventure <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </section>
-      <noscript>Enable JavaScript to play Wonderlings.</noscript>
+      <noscript>Enable JavaScript to play Wonder.</noscript>
     </form>
   </main>
 
@@ -121,6 +125,7 @@
         <button id="audio" aria-pressed="true"><svg aria-hidden="true"><use href="#volume"/></svg><span>Sound</span><b class="toggleState" aria-hidden="true"></b></button>
         <button id="fullscreen" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#expand"/></svg><span>Full screen</span><b class="toggleState" aria-hidden="true"></b></button>
         <button id="howToPlay" hidden><svg aria-hidden="true"><use href="#help"/></svg><span>How to play</span></button>
+        <button id="notebook" hidden><svg aria-hidden="true"><use href="#book"/></svg><span>Notebook</span></button>
         <button id="toWorlds"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg><span>Back to Worlds</span></button>
       </div>
       <button id="settingsClose" class="gold" autofocus>Resume</button>
@@ -255,48 +260,62 @@
     </section>
 
     <section id="isles" hidden aria-label="The Shifting Isles">
-      <div class="chart sceneBackdrop">
-        <div class="chartBar">
-          <strong id="lensCount"></strong>
-          <span id="islandCoins"></span>
-          <button class="quiet" id="logbook"><svg aria-hidden="true"><use href="#book"/></svg>Clues</button>
-        </div>
-        <div id="sea">
-          <img class="islandMap" id="coast" src="assets/shifting-isles.png" width="480" height="300" alt="Six islands around the lighthouse">
-          <div id="beams" aria-hidden="true"></div>
-          <div id="islandLights" aria-hidden="true"></div>
-          <div id="pirateShip" aria-hidden="true" hidden>
-            <svg viewBox="0 0 120 90">
-              <path d="M13 64h94L92 81H34z" fill="#241d37" stroke="#f1bc76" stroke-width="4"/>
-              <path d="M59 13v49H29zM67 22v40h29z" fill="#4f294e" stroke="#d8a6e4" stroke-width="3"/>
-              <path d="M55 12h16l-8 11z" fill="#ffdc7b" stroke="#241d37" stroke-width="2"/>
-              <path d="M26 85q17-8 34 0t34 0" fill="none" stroke="#80e1e1" stroke-width="4"/>
-            </svg>
-          </div>
-          <div id="ship" role="img"></div>
-          <div id="shore" hidden>
-            <button id="islandDock"><span></span></button>
-            <div id="horizon"></div>
-            <div id="harbour">
-              <button id="traderDock" class="pier" aria-haspopup="dialog" aria-label="Sail to the Pirate Trader"><span>Pirate Trader</span></button>
-              <button id="shipyardDock" class="pier" aria-haspopup="dialog" aria-label="Sail to the Shipyard"><span>Shipyard</span></button>
+      <div id="sea" tabindex="0" aria-label="The open sea. Sail with the arrow keys or by tapping the water.">
+        <div id="water" aria-hidden="true"></div>
+        <div id="camera">
+          <div id="wake" aria-hidden="true"></div>
+          <div id="props">
+            <div id="ship" class="boat" role="img"></div>
+            <div id="pirateShip" class="boat pirate" aria-hidden="true" hidden>
+              <svg viewBox="0 0 96 80">
+                <path stroke="#b7f6ff" stroke-width="3" d="M8 69h79M3 73h28m9 0h34m-50 4h17m12 0h25"/>
+                <path stroke-width="4" d="M47 56V4"/>
+                <path fill="#201830" d="M47 4h26l-6 5 6 5H47z"/>
+                <circle cx="56" cy="9" r="2.6" fill="#f6efe2" stroke="none"/>
+                <path fill="#7a2a3d" d="M27 16h40q-6 15 4 32H23q10-16 4-32z"/>
+                <path stroke="#d9a35c" d="M31 22h32M28 44h38"/>
+                <circle cx="47" cy="31" r="6.5" fill="#f6efe2" stroke="none"/>
+                <path fill="#201830" stroke="none" d="M43.4 29.6h3v3h-3zM48.6 29.6h3v3h-3zM45.2 35h5.6v2.2h-5.6z"/>
+                <path fill="#3a2433" d="M4 51l35 4h22l31-6-8 13-12 8H20L8 61z"/>
+                <path stroke="#c98b3f" stroke-width="3" d="M16 57l38 2 24-2"/>
+                <circle fill="#f0c36a" cx="30" cy="64" r="3"/><circle fill="#f0c36a" cx="42" cy="64" r="3"/>
+                <circle fill="#f0c36a" cx="54" cy="64" r="3"/><circle fill="#f0c36a" cx="66" cy="64" r="3"/>
+              </svg>
             </div>
-            <button id="seaMap" class="miniMap" aria-haspopup="dialog" title="Open sailing map"></button>
           </div>
+          <div id="dusk" aria-hidden="true"></div>
+          <div id="lights" aria-hidden="true"></div>
+          <div id="labels"></div>
         </div>
+        <div id="guides" aria-hidden="true"></div>
       </div>
-      <div class="paper" id="case">
-        <div class="islandTask">
+      <div id="seaStats" role="status"><strong id="lensCount"></strong><span id="islandCoins"></span></div>
+      <p id="seaTip" role="status" hidden></p>
+      <div id="seaBar">
+        <button class="quiet" id="logbook"><svg aria-hidden="true"><use href="#book"/></svg>Clues</button>
+        <div id="dockBar">
+          <button id="dockPrompt" class="gold" hidden></button>
+          <button id="openIsland" class="gold" hidden></button>
+          <button id="sailOff" class="quiet" hidden>⛵ Set sail</button>
+        </div>
+        <button id="seaMap" class="miniMap" aria-haspopup="dialog" aria-label="Open sailing map" title="Sailing map"></button>
+      </div>
+      <dialog id="case" aria-labelledby="place">
+        <img id="caseArt" width="480" height="300" alt="" hidden>
+        <button id="caseClose" class="quiet" aria-label="Back to sea">✕</button>
+        <div class="caseText">
           <span id="caseStep" class="eyebrow"></span>
           <h2 id="place" tabindex="-1"></h2>
           <p id="clue"></p>
           <div id="evidence" aria-live="polite"></div>
         </div>
-        <div class="actionCue" id="islandCue"></div>
-        <div id="answers" role="group" aria-labelledby="clue islandCue"></div>
-        <p role="status" id="caseFeedback"></p>
-        <div id="caseActions" class="actions"></div>
-      </div>
+        <div class="caseWork">
+          <div class="actionCue" id="islandCue"></div>
+          <div id="answers" role="group" aria-labelledby="clue islandCue"></div>
+          <p role="status" id="caseFeedback"></p>
+          <div id="caseActions" class="actions"></div>
+        </div>
+      </dialog>
       <dialog id="atlas" aria-labelledby="atlasTitle">
         <header><h2 id="atlasTitle">Sailing map</h2><button id="atlasClose">Close</button></header>
         <div id="ports"></div>
@@ -314,6 +333,7 @@
         <div class="shipDisplay">
           <div id="shipPreview" role="img"></div>
           <strong id="shipName"></strong>
+          <span id="shipSpeed" role="img"></span>
         </div>
         <div id="shipChoices"></div>
         <div id="shipColours"></div>
@@ -322,6 +342,7 @@
       </dialog>
       <dialog id="notes" aria-labelledby="notesTitle">
         <h2 id="notesTitle">My clues</h2><ol id="findings"></ol>
+        <h3 id="treasureTitle">Treasures</h3><ul id="treasures"></ul>
         <label class="mapPreference"><input id="mapHints" type="checkbox" hidden>Show map hints on new puzzles</label>
         <button id="notesClose" class="gold" autofocus>Back to sea</button>
       </dialog>
@@ -331,35 +352,6 @@
       <div id="haven" class="sceneBackdrop" hidden>
         <div id="crossroads">
           <img id="districtArt" src="assets/duskfall/market.png" width="640" height="400" alt="">
-          <svg id="marketScars" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
-            <g class="meteorScar">
-              <path d="M296 0l13 19-8 12 19 12-12 14 11 17-17 15 8 19-14 20 5 20-12 18"
-                fill="none" stroke="#d99a75" stroke-width="4" stroke-dasharray="9 5"/>
-              <path d="M296 0l13 19-8 12 19 12-12 14 11 17-17 15 8 19-14 20 5 20-12 18"
-                fill="none" stroke="#f7c889" stroke-width="1" opacity=".6"/>
-              <path d="M278 137l-26 12 10 13-16 18m58-42 27 13-13 14 18 17"
-                fill="none" stroke="#b8899c" stroke-width="3"/>
-              <path d="M281 151l-12 7m53-7 12 8" stroke="#ffcc87" stroke-width="2"/>
-            </g>
-            <g class="oldShop" transform="translate(128 232)">
-              <path d="M-61 6l13-31 19 8 12-25 17 19 20-16 14 26 23-4 6 30-24 26-45-9-34 10-27-16z"
-                fill="#090f20" fill-opacity=".35" stroke="#71617e" stroke-width="4"/>
-              <circle r="46" fill="none" stroke="#b999bd" stroke-width="3" stroke-dasharray="23 7 11 12"/>
-              <path d="M-25-4l13-18 12 14 16-16 11 21 19 6-16 13-4 22-18-13-18 11-1-21-18-8z"
-                fill="none" stroke="#e2ba83" stroke-width="3"/>
-              <path d="M-8-8v18m0-9h16M-30 26l9-8m39 8-9-8M-29-30l8 8m42-8-8 8"
-                stroke="#a994c6" stroke-width="3"/>
-            </g>
-            <g class="oldShop" transform="translate(512 232)">
-              <path d="M-61 6l13-31 19 8 12-25 17 19 20-16 14 26 23-4 6 30-24 26-45-9-34 10-27-16z"
-                fill="#090f20" fill-opacity=".35" stroke="#71617e" stroke-width="4"/>
-              <circle r="46" fill="none" stroke="#b999bd" stroke-width="3" stroke-dasharray="23 7 11 12"/>
-              <path d="M0-28l7 17 18 2-14 12 4 19L0 12l-15 10 4-19-14-12 18-2z"
-                fill="none" stroke="#9de1d5" stroke-width="3"/>
-              <path d="M-25-2l10 5-5 10m40-15L10 3l5 10M-2 25l2-10 2 10M-12-21l4 9m16-9-4 9"
-                fill="none" stroke="#dfc58c" stroke-width="3"/>
-            </g>
-          </svg>
           <img id="relicCart" class="marketCart relicCart" src="assets/duskfall/workshops/relic-0.png" alt="">
           <img id="alchemyCart" class="marketCart alchemyCart" src="assets/duskfall/workshops/alchemist-0.png" alt="">
           <button id="tower" class="havenStop"><span>↑ Tower</span></button>
